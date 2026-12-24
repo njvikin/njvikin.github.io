@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>91驿站_便民生活服务驿站_社区物资代收与同城便民</title>
+<meta name="description" content="91驿站是面向社区的便民生活服务站点，提供快递代收、物品寄存、同城急送、社区团购与应急物资服务，让邻里取件寄件更省心。">
+<meta name="keywords" content="91驿站,便民驿站,社区服务,快递代收,同城急送,物资寄存">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.91yizhan.example/">
+<meta property="og:title" content="91驿站_便民生活服务驿站_社区物资代收与同城便民">
+<meta property="og:description" content="91驿站提供快递代收、物品寄存、同城急送与社区团购服务，覆盖多个社区与商圈，让取件寄件更轻松。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "91驿站",
+  "url": "https://www.91yizhan.example/",
+  "description": "91驿站是面向社区与商圈的便民生活服务站点，提供快递代收、物品寄存、同城急送、社区团购与应急物资服务。",
+  "logo": "https://images.unsplash.com/photo-1567449303078-57ad995bd17c?auto=format&fit=crop&w=200&q=60",
+  "areaServed": "全国主要城市社区",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "400-091-9161",
+    "contactType": "customer service",
+    "availableLanguage": "zh-CN"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "91驿站",
+  "url": "https://www.91yizhan.example/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.91yizhan.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#0f6b62;
+  --brand-dark:#0a4c46;
+  --brand-light:#e6f4f2;
+  --accent:#e08a2e;
+  --accent-soft:#fdf1e0;
+  --ink:#16302c;
+  --ink-2:#3d5651;
+  --muted:#6b817d;
+  --line:#d6e4e1;
+  --bg:#f4faf9;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(15,107,98,.10);
+  --shadow-hover:0 18px 44px rgba(15,107,98,.18);
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 1.1rem}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:.6rem;top:.6rem;border-radius:8px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(244,250,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.2rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.32rem;letter-spacing:.5px;color:var(--brand-dark)}
+.logo .mark{
+  width:2.3rem;height:2.3rem;border-radius:11px;
+  background:linear-gradient(140deg,var(--brand),#18a394);
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800;flex:0 0 auto;
+  box-shadow:0 6px 16px rgba(15,107,98,.32);
+}
+.nav{display:flex;align-items:center;gap:.25rem}
+.nav a{
+  padding:.55rem .85rem;border-radius:10px;font-size:.95rem;color:var(--ink-2);
+  transition:background .22s,color .22s,transform .22s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark);transform:translateY(-1px);outline:none}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  width:2.6rem;height:2.6rem;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.nav-toggle span{display:block;width:1.15rem;height:2px;background:var(--brand-dark);border-radius:2px;transition:.25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:3.4rem 0 3rem}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 12% 18%,rgba(15,107,98,.14),transparent 55%),radial-gradient(circle at 88% 8%,rgba(224,138,46,.16),transparent 50%);
+  z-index:-1;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;background:var(--brand-light);color:var(--brand-dark);
+  border:1px solid #c3e2dd;padding:.32rem .85rem;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.3px;
+}
+.eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
+h1{font-size:clamp(1.9rem,4.4vw,2.85rem);line-height:1.24;margin:.9rem 0 .8rem;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{font-size:1.03rem;color:var(--ink-2);margin:0 0 1.5rem;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.78rem 1.4rem;border-radius:12px;font-weight:700;font-size:.96rem;border:1px solid transparent;
+  transition:transform .22s,box-shadow .22s,background .22s,color .22s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(15,107,98,.28)}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 14px 30px rgba(15,107,98,.36);outline:none}
+.btn-ghost{background:var(--card);color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--brand);transform:translateY(-2px);outline:none}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.8rem;border-top:1px dashed var(--line);padding-top:1.3rem}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2}
+.hero-stats div span{font-size:.83rem;color:var(--muted)}
+.hero-figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.hero-figure:hover img{transform:scale(1.04)}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.94);
+  border-radius:14px;padding:.7rem .95rem;box-shadow:0 8px 22px rgba(10,76,70,.18);max-width:75%;
+}
+.hero-badge strong{display:block;font-size:.95rem;color:var(--brand-dark)}
+.hero-badge span{font-size:.78rem;color:var(--muted)}
+
+/* sections */
+section{scroll-margin-top:5.2rem}
+.section{padding:3.2rem 0}
+.section-head{max-width:44rem;margin-bottom:1.9rem}
+.section-tag{font-size:.8rem;font-weight:800;letter-spacing:1.6px;color:var(--accent);text-transform:uppercase}
+h2{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.3;margin:.35rem 0 .7rem}
+.section-head p{margin:0;color:var(--ink-2)}
+.alt{background:linear-gradient(180deg,#ffffff,var(--bg))}
+
+/* search + filter */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem 1rem;box-shadow:var(--shadow);margin-bottom:1.6rem;
+}
+.search-field{display:flex;align-items:center;gap:.5rem;flex:1 1 16rem;min-width:12rem;border:1px solid var(--line);border-radius:11px;padding:.45rem .8rem;background:#fbfefe}
+.search-field:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,107,98,.12)}
+.search-field input{border:0;outline:none;flex:1;font-size:.95rem;background:transparent;color:var(--ink);min-width:0}
+.search-field svg{flex:0 0 auto;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  padding:.42rem .95rem;border-radius:999px;font-size:.86rem;font-weight:600;
+  transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"],.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-hint{font-size:.85rem;color:var(--muted);margin:0 0 1.2rem}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.25rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .28s,box-shadow .28s,border-color .28s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#b9dcd6}
+.card-media{position:relative;overflow:hidden;background:#e8f2f0}
+.card-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .55s}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-tag{position:absolute;top:.7rem;left:.7rem;background:rgba(255,255,255,.93);color:var(--brand-dark);font-size:.74rem;font-weight:800;padding:.22rem .6rem;border-radius:8px;letter-spacing:.4px}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{font-size:1.06rem;margin:0;line-height:1.4}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line)}
+.card-meta .price{color:var(--accent);font-weight:800;font-size:.95rem}
+.card-actions{display:flex;align-items:center;gap:.4rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.3rem;background:transparent;border:1px solid var(--line);
+  border-radius:999px;padding:.28rem .68rem;font-size:.8rem;color:var(--muted);transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.icon-btn.active{background:var(--accent-soft);border-color:#f0c891;color:#a3630f}
+.icon-btn.liked{background:#fdecec;border-color:#f3b9b9;color:#b43c3c}
+.icon-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.empty-note{display:none;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:1.5rem;text-align:center;color:var(--muted)}
+
+/* features */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.3rem;
+  transition:transform .26s,box-shadow .26s;position:relative;overflow:hidden;
+}
+.feature::after{content:"";position:absolute;right:-30px;top:-30px;width:96px;height:96px;border-radius:50%;background:var(--brand-light);transition:transform .4s}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feature:hover::after{transform:scale(1.35)}
+.feature h3{position:relative;margin:.7rem 0 .45rem;font-size:1.05rem}
+.feature p{position:relative;margin:0;font-size:.9rem;color:var(--ink-2)}
+.feature .ico{
+  position:relative;width:2.7rem;height:2.7rem;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--brand),#1aa192);color:#fff;font-weight:800;font-size:1rem;
+  box-shadow:0 8px 18px rgba(15,107,98,.24);
+}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.1rem;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.2rem;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  position:absolute;top:1rem;right:1.1rem;font-size:1.5rem;font-weight:800;color:#d9ece9;letter-spacing:.5px;
+}
+.step h3{margin:.2rem 0 .5rem;font-size:1.02rem}
+.step p{margin:0;font-size:.89rem;color:var(--ink-2)}
+
+/* news */
+.news-list{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.news{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.25rem;transition:transform .26s,box-shadow .26s}
+.news:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.news time{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.4px}
+.news h3{margin:.4rem 0 .5rem;font-size:1.02rem;line-height:1.45}
+.news p{margin:0;font-size:.89rem;color:var(--ink-2)}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem;max-width:52rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  background:transparent;border:0;padding:1rem 1.15rem;text-align:left;font-weight:700;font-size:.98rem;color:var(--ink);
+}
+.faq-q:hover{background:#f7fdfc}
+.faq-q .plus{flex:0 0 auto;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--brand-light);color:var(--brand-dark);display:grid;place-items:center;font-size:1rem;line-height:1;transition:transform .25s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a > div{overflow:hidden}
+.faq-a p{margin:0;padding:0 1.15rem 1.05rem;font-size:.9rem;color:var(--ink-2)}
+
+/* cta banner */
+.cta{
+  background:linear-gradient(135deg,var(--brand-dark),#128274);
+  color:#fff;border-radius:22px;padding:2.2rem 1.8rem;display:flex;flex-wrap:wrap;gap:1.4rem;
+  align-items:center;justify-content:space-between;box-shadow:0 18px 44px rgba(10,76,70,.28);
+}
+.cta h2{color:#fff;margin:0 0 .5rem}
+.cta p{margin:0;color:#d5efeb;font-size:.94rem;max-width:36em}
+.cta .btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.cta .btn-primary:hover{background:#effaf8;transform:translateY(-2px)}
+
+/* footer */
+.site-footer{background:#0c3a35;color:#cfe7e3;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:1.6rem}
+.site-footer h3{font-size:.95rem;color:#fff;margin:0 0 .7rem;letter-spacing:.3px}
+.site-footer p{font-size:.87rem;margin:0 0 .6rem;color:#a9cfca}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{font-size:.87rem;color:#a9cfca;transition:color .2s}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.8rem;color:#8fb8b2}
+.footer-brand{display:flex;align-items:center;gap:.55rem;font-weight:800;color:#fff;font-size:1.1rem;margin-bottom:.7rem}
+.footer-brand .mark{width:1.9rem;height:1.9rem;border-radius:9px;background:linear-gradient(140deg,#1aa192,#0f6b62);display:grid;place-items:center;font-size:.85rem}
+
+/* to top */
+.to-top{
+  position:fixed;right:1rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(15,107,98,.38);opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .25s,transform .25s,background .2s;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--brand-dark)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);background:#123c37;color:#fff;
+  padding:.7rem 1.15rem;border-radius:12px;font-size:.88rem;box-shadow:0 12px 30px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:.28s;z-index:150;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-figure{order:-1}
+  .hero-figure img{aspect-ratio:16/9}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1rem 1rem;
+    box-shadow:0 16px 30px rgba(15,107,98,.12);
+    display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.8rem .6rem;border-bottom:1px solid #eef6f5;border-radius:0}
+  .site-header .header-inner{position:relative}
+  .hero{padding:2.2rem 0 2.2rem}
+  .hero-stats{gap:1.1rem 1.6rem}
+  .section{padding:2.4rem 0}
+  .cta{padding:1.6rem 1.2rem}
+  .toolbar{padding:.8rem}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="91驿站 首页">
+      <span class="mark" aria-hidden="true">91</span>
+      <span>91驿站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#service">服务项目</a>
+      <a href="#stations">站点网点</a>
+      <a href="#process">寄取流程</a>
+      <a href="#news">驿站动态</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加盟合作</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">社区便民 · 就近服务</span>
+        <h1><em>91驿站</em>，把便民生活服务安放在家门口</h1>
+        <p class="lead">91驿站是一家面向社区与商圈的便民生活服务站点，围绕快递代收、物品寄存、同城急送、社区团购与应急物资五大场景，为居民提供全天候、可追溯、有人情的近距离服务。每一件物品的进出都有记录，每一次托付都有回应。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#stations">查找附近驿站</a>
+          <a class="btn btn-ghost" href="#service">查看服务项目</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>320+</strong><span>已运营社区站点</span></div>
+          <div><strong>7×12h</strong><span>日均开放时长</span></div>
+          <div><strong>99.6%</strong><span>取件及时率</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1000&q=70" alt="91驿站工作人员在社区门面内整理待取快递包裹" width="1000" height="750" loading="eager">
+        <figcaption class="hero-badge">
+          <strong>包裹到站，实时提醒</strong>
+          <span>取件码一键查询，错峰取件更从容</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="service">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">Services</span>
+        <h2>91驿站的一天，从取件到寄件都被照顾</h2>
+        <p>我们把居民日常里最琐碎、最急迫的需求拆成清楚的场景，用一套统一的作业标准来承接。无论是赶班车前的取件，还是临时返工的文件寄送，91驿站都尽量让流程短一步、让人少等一会儿。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="ico" aria-hidden="true">收</span>
+          <h3>快递代收与暂存</h3>
+          <p>统一扫码入库、分区上架，取件码与手机号双重核对。集中到站的包裹按尺寸归类，大件落地、小件进柜，减少翻找时间。</p>
+        </article>
+        <article class="feature">
+          <span class="ico" aria-hidden="true">寄</span>
+          <h3>寄件与退换货</h3>
+          <p>现场打包、面单打印、称重计价一站完成。针对电商退换货，提供上门前收件与凭证留存，退货流程在站内即可闭环。</p>
+        </article>
+        <article class="feature">
+          <span class="ico" aria-hidden="true">急</span>
+          <h3>同城急送</h3>
+          <p>文件、钥匙、生鲜与药品等小件，按路线与时效分级派单。骑手取件后可在页面查看进度，重要物品支持签收凭证回传。</p>
+        </article>
+        <article class="feature">
+          <span class="ico" aria-hidden="true">存</span>
+          <h3>物品寄存</h3>
+          <p>为装修、短期出差、搬家过渡等场景提供按天计费的寄存格位，登记物品清单与联系方式，到期前自动提醒续存。</p>
+        </article>
+        <article class="feature">
+          <span class="ico" aria-hidden="true">团</span>
+          <h3>社区团购自提</h3>
+          <p>与本地农产品基地、商超联合供货，每日定点到站、集中核销。生鲜区独立保鲜，居民下班顺路自提，减少楼道堆积。</p>
+        </article>
+        <article class="feature">
+          <span class="ico" aria-hidden="true">备</span>
+          <h3>应急物资服务</h3>
+          <p>站内常备雨具、充电设备、简易工具与常用急救用品，遇极端天气或突发情况可作为社区临时互助点开放。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="stations">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">Stations</span>
+        <h2>91驿站服务网点：按需求筛选你身边的那一家</h2>
+        <p>不同站点根据周边人群特点配置服务能力。输入关键词可快速查找服务类型或区域，点击标签切换分类，结果会即时更新。</p>
+      </div>
+
+      <div class="toolbar" role="search">
+        <label class="search-field">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input type="search" id="stationSearch" placeholder="搜索站点、服务或区域，例如：锦绣、寄存、急送" aria-label="搜索驿站站点与服务">
+        </label>
+        <div class="chips" id="chipGroup" role="group" aria-label="按服务类型筛选">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="快递" aria-pressed="false">快递代收</button>
+          <button class="chip" type="button" data-filter="寄存" aria-pressed="false">物品寄存</button>
+          <button class="chip" type="button" data-filter="急送" aria-pressed="false">同城急送</button>
+          <button class="chip" type="button" data-filter="团购" aria-pressed="false">社区团购</button>
+        </div>
+      </div>
+
+      <p class="result-hint" id="resultHint" aria-live="polite">共展示 6 个站点</p>
+
+      <div class="cards" id="stationList">
+        <article class="card" data-tags="快递 寄存" data-name="锦绣家园店">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=700&q=70" alt="91驿站锦绣家园店门面与取件窗口" width="700" height="438" loading="lazy">
+            <span class="card-tag">快递代收</span>
+          </div>
+          <div class="card-body">
+            <h3>锦绣家园店</h3>
+            <p>地处小区东门内侧，覆盖三栋高层与沿街商铺。早晚双班值守，大件包裹提供临时落地区与防水垫。</p>
+            <div class="card-meta">
+              <span class="price">取件免费</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="count">128</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="急送 快递" data-name="云岸商务中心店">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=700&q=70" alt="91驿站云岸商务中心店内的办公寄件与文件打包区" width="700" height="438" loading="lazy">
+            <span class="card-tag">同城急送</span>
+          </div>
+          <div class="card-body">
+            <h3>云岸商务中心店</h3>
+            <p>面向写字楼白领，提供合同文件加急寄送与当日达线路，午休时段加密派单，签收凭证自动回传。</p>
+            <div class="card-meta">
+              <span class="price">8元起送</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="count">96</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="寄存 团购" data-name="青禾里社区店">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=700&q=70" alt="91驿站青禾里社区店内的社区团购自提货架" width="700" height="438" loading="lazy">
+            <span class="card-tag">物品寄存</span>
+          </div>
+          <div class="card-body">
+            <h3>青禾里社区店</h3>
+            <p>设独立寄存格与生鲜保鲜柜，装修搬家过渡期可按天寄存，团购商品到站后自动推送核销提醒。</p>
+            <div class="card-meta">
+              <span class="price">5元/天起</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="count">74</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="快递 团购" data-name="南桥老街店">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=700&q=70" alt="91驿站南桥老街店的包裹扫码入库作业区" width="700" height="438" loading="lazy">
+            <span class="card-tag">快递代收</span>
+          </div>
+          <div class="card-body">
+            <h3>南桥老街店</h3>
+            <p>老街区改造点位，兼顾居民与周边小商户，提供批量到货登记与代收代发，晚间延长至九点。</p>
+            <div class="card-meta">
+              <span class="price">取件免费</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="count">112</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="急送 寄存" data-name="湖畔公寓店">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1595246140625-573b715d11dc?auto=format&fit=crop&w=700&q=70" alt="91驿站湖畔公寓店的同城急送骑手取件交接点" width="700" height="438" loading="lazy">
+            <span class="card-tag">同城急送</span>
+          </div>
+          <div class="card-body">
+            <h3>湖畔公寓店</h3>
+            <p>公寓群集中地，主打钥匙、证件与药品的短途急送，夜间保留值班窗口，支持代管至次日。</p>
+            <div class="card-meta">
+              <span class="price">10元起送</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="count">65</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="团购 快递 寄存" data-name="阳光里商业街店">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1601598851547-4302969d0614?auto=format&fit=crop&w=700&q=70" alt="91驿站阳光里商业街店的便民服务综合柜台" width="700" height="438" loading="lazy">
+            <span class="card-tag">社区团购</span>
+          </div>
+          <div class="card-body">
+            <h3>阳光里商业街店</h3>
+            <p>综合型站点，覆盖餐饮商户与写字楼，提供日用百货团购自提、包裹代收与企业批量寄件月结。</p>
+            <div class="card-meta">
+              <span class="price">团购特惠</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="count">88</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有找到匹配的91驿站站点，换个关键词试试，例如“寄存”“急送”或站点名称。</p>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">Process</span>
+        <h2>四步走完寄取全程，每一步都有迹可循</h2>
+        <p>91驿站把服务动作拆成四个节点，居民、站务员与配送员在同一个流程里各司其职，出现问题能快速定位到环节。</p>
+      </div>
+      <div class="process">
+        <div class="step">
+          <h3>到站登记</h3>
+          <p>包裹或物品到达后由站务员扫码入库，照片与尺寸同步留存，系统自动生成取件码并推送提醒。</p>
+        </div>
+        <div class="step">
+          <h3>消息通知</h3>
+          <p>取件码、寄存到期与团购核销信息按时间节点推送到手机，也支持家人代取时转发授权码。</p>
+        </div>
+        <div class="step">
+          <h3>核验交付</h3>
+          <p>现场核对取件码与手机号后四位，易碎与贵重物品当面开箱确认，签收记录双方可查。</p>
+        </div>
+        <div class="step">
+          <h3>售后跟进</h3>
+          <p>寄存逾期、急送延误或包裹异常均可在线提交反馈，站点在承诺时限内给出处理结果。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">Updates</span>
+        <h2>驿站动态：关于91驿站的最新消息</h2>
+        <p>来自一线站点的运营变化、服务升级与社区活动，帮助居民与合作伙伴了解91驿站正在发生什么。</p>
+      </div>
+      <div class="news-list">
+        <article class="news">
+          <time datetime="2026-12-18">2026年12月18日</time>
+          <h3>冬季取件延时服务上线，晚间窗口延长至九点半</h3>
+          <p>考虑到冬至前后居民回家时间推移，91驿站在32个住宅密集站点试点晚间延时开放，并增配防潮垫与照明设备。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-12-09">2026年12月9日</time>
+          <h3>同城急送新增生鲜与药品专线，全程温控登记</h3>
+          <p>针对生鲜自提与药品代送需求，急送专线增加交接温度记录与专用保温箱，缩短中途停留时间。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-11-27">2026年11月27日</time>
+          <h3>社区团购自提点扩容，覆盖更多老旧小区</h3>
+          <p>91驿站联合本地种植基地新增二十余个自提点位，为无电梯楼栋提供预约上门配送，减少居民往返负担。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-11-14">2026年11月14日</time>
+          <h3>便民物资角升级，雨具与充电设备随时可取</h3>
+          <p>站点物资角补充了便民工具与常用急救用品，暴雨天可免费借伞，次日归还即可。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">FAQ</span>
+        <h2>关于91驿站的常见问题</h2>
+        <p>点击问题即可展开答案。仍有疑问时，可通过页面底部联系方式与我们沟通。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">91驿站取件收费吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div><p>普通包裹代收与暂存不向居民收取费用，超过约定保管天数的长时存放或大件占用仓储会提前告知标准并取得确认后再计费。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">可以让家人朋友代取吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div><p>可以。在取件通知中转发授权码，代取人凭取件码与登记的手机号尾号即可完成核验，贵重物品建议提前电话确认。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">同城急送的范围与时效如何？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div><p>以站点为中心的同城范围内提供半日达与当日达两档，具体时效按路线与天气情况在派单前告知，重要文件默认留存签收凭证。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">物品寄存的计费起点怎么算？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div><p>按自然日计费，起存当日不足一天按一天计算。寄存时登记物品清单与取回时间，到期前一天会推送续存提醒。</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何申请加盟或合作开设91驿站？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div><p>可先提交所在社区或商圈的基本情况，运营团队会在三个工作日内回访，评估人流、场地与周边服务饱和度后给出合作方案。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="join">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>把91驿站带到更多社区</h2>
+          <p>我们正在寻找熟悉本地、愿意长期经营的合作伙伴。场地方、便利店、物业与快递网点均可参与，运营标准与培训由我们统一输出。</p>
+        </div>
+        <a class="btn btn-primary" href="#top">了解合作方式</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="mark" aria-hidden="true">91</span>91驿站</div>
+        <p>91驿站以社区为半径，提供快递代收、物品寄存、同城急送与社区团购等服务，用可靠的流程与耐心的态度照顾居民的日常。</p>
+        <p>服务热线：400-091-9161</p>
+      </div>
+      <div>
+        <h3>服务项目</h3>
+        <ul>
+          <li><a href="#service">快递代收暂存</a></li>
+          <li><a href="#service">寄件与退换货</a></li>
+          <li><a href="#service">同城急送</a></li>
+          <li><a href="#service">社区团购自提</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#stations">站点网点查询</a></li>
+          <li><a href="#process">寄取流程说明</a></li>
+          <li><a href="#news">驿站动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>合作与支持</h3>
+        <ul>
+          <li><a href="#join">加盟合作</a></li>
+          <li><a href="#faq">服务规范</a></li>
+          <li><a href="#faq">隐私与信息保护</a></li>
+          <li><a href="#top">返回页首</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 91驿站 便民生活服务站点 保留所有权利</span>
+      <span>社区服务 · 就近取件 · 可靠交付</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast 提示 */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 站点筛选与搜索 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#stationList .card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chipGroup .chip'));
+  var input = document.getElementById('stationSearch');
+  var hint = document.getElementById('resultHint');
+  var emptyNote = document.getElementById('emptyNote');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = (input.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var matchFilter = (activeFilter === 'all') || tags.indexOf(activeFilter) !== -1;
+      var matchKw = !kw || name.indexOf(kw) !== -1 || text.indexOf(kw) !== -1 || tags.indexOf(kw) !== -1;
+      var show = matchFilter && matchKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    hint.textContent = '共展示 ' + visible + ' 个站点';
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  input.addEventListener('input', applyFilter);
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.count');
+      var liked = btn.classList.toggle('liked');
+      var n = parseInt(countEl.textContent, 10);
+      countEl.textContent = liked ? n + 1 : n - 1;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      toast(liked ? '已为这个站点点赞' : '已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('active');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '已收藏' : '收藏';
+      toast(saved ? '已收藏该站点，方便下次查找' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
